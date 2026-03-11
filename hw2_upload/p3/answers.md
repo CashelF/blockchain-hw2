@@ -1,0 +1,6 @@
+Part 1: they are all synchronized with the top header being this: Header:
+70`1773192783.4848578`452312848583266388373324160190187140051835877600158453279131187530910662656`009eb145ca8defc871356822900619ab55dace848568281e7b10763b69bf39c3`False`f90f4a782b6ff48b9faa2ca8968a76484d0b79045cf2fe6a879494f774e5ee79`126
+
+Part 2: After stopping node 6 and turning it back on after a block or 2, it misses all additional blocks requesting to be added to its blockchain as the parent of the new block is not the head of the node 6 blockchain. In order to fix this, a node should synchronize with its peers by asking them for all the blocks after the one that it last added to its blockchain. 
+
+Question 3: There is a missing component as hard coded peers does not allow for a permissionless network. There must be a peer discovery protocol to allow nodes to find each other.  In the bitcoin documentation, the analogous message types are getaddr and addr. When a brand new node wants to join the network, it sends getaddr messages to some "seed" (known) nodes and they respond with addr messages that list the IP addresses of active peers they know about.

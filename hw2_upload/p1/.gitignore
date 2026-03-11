@@ -1,0 +1,6 @@
+**.pyc
+database/*
+**.swp
+doc_generator
+docs/
+_build/
